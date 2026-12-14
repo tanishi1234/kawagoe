@@ -3,10 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>川越マップ - 小江戸川越の観光・グルメ・イベント情報</title>
+<title>川越マップ | 小江戸川越の観光・グルメ・イベント</title>
+<meta name="description" content="東京・池袋から約30分。小江戸・川越の見どころ、食べ歩き、モデルコース、季節の情報をまとめました。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2;
+  --card:#ffffff;
+  --ink:#221c18;
+  --muted:#6f655d;
+  --soft:#403833;
+  --line:#e7dfd4;
+  --alt:#f3ede3;
+  --accent:#b5291e;
+  --accent-ink:#8f1f17;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Zen Kaku Gothic New',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+h1,h2,h3{font-family:'Shippori Mincho',serif;font-weight:700;letter-spacing:.02em;line-height:1.35}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-family:'Shippori Mincho',serif;font-weight:800;font-size:1.1rem;letter-spacing:.08em;text-decoration:none}
+.nav{display:flex;gap:18px;font-size:.85rem;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2a211c}
+.hero-img{position:absolute;inset:0;background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.1) 0%,rgba(20,14,10,.2) 40%,rgba(20,14,10,.8) 100%)}
+.hero-text{position:relative;z-index:1;width:100%;max-width:1080px;margin:0 auto;padding-top:120px;padding-bottom:56px}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;opacity:.9}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:.45em 0 .3em}
+.lead{max-width:34em;opacity:.92;font-size:.95rem}
+.btn{display:inline-block;margin-top:22px;padding:12px 24px;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;font-size:.9rem;letter-spacing:.05em}
+.btn:hover{background:var(--accent-ink)}
+
+/* Sections */
+.block{padding:72px 0}
+.block.alt{background:var(--alt)}
+.block-head{margin-bottom:26px}
+.block-head h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+.block-head p{color:var(--muted);font-size:.88rem;margin-top:4px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:transparent;padding:6px 14px;border-radius:999px;font-size:.85rem;color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.tag{font-size:.7rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.meta{font-size:.78rem;color:var(--muted)}
+.sub{font-size:.85rem;color:var(--muted)}
+.link-btn{margin-top:auto;align-self:flex-start;background:none;border:none;border-bottom:1px solid var(--ink);padding:0 0 2px;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.link-btn:hover{color:var(--accent)}
+.empty{color:var(--muted);font-size:.9rem;padding:20px 0}
+
+/* Cards: 見る */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card-img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e5ddd1}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.1rem}
+.card p{font-size:.9rem;color:var(--soft)}
+
+/* List: 食べる */
+.eat-list{list-style:none;border-top:1px solid var(--line)}
+.eat-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.eat-row h3{font-size:1rem}
+.eat-row .info{font-size:.8rem;color:var(--muted)}
+.eat-row .price{font-size:.95rem;font-weight:500;white-space:nowrap}
+.eat-row p{grid-column:1/-1;font-size:.9rem;color:var(--soft)}
+.eat-row .link-btn{grid-column:1/-1}
+
+/* Courses: 歩く */
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.course-head{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.course-badge{width:52px;height:52px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:none}
+.course h3{font-size:1.2rem}
+.steps{list-style:none;position:relative;padding-left:24px}
+.steps::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.steps li{position:relative;padding-bottom:18px}
+.steps li::before{content:"";position:absolute;left:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--accent)}
+.steps .t{font-size:.74rem;color:var(--muted);letter-spacing:.06em}
+.steps .n{font-weight:500}
+.steps .d{font-size:.85rem;color:var(--soft)}
+.steps .stay{font-size:.75rem;color:var(--muted)}
+.map-mini{background:none;border:none;color:var(--accent);font-size:.78rem;cursor:pointer;padding:0;margin-top:2px}
+
+/* 季節・駐車場 */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.two-col h3{font-size:1.2rem;margin-bottom:16px}
+@media (max-width:760px){.two-col{grid-template-columns:1fr;gap:36px}}
+.season-list{display:grid;gap:10px}
+.season{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.season .emoji{font-size:1.5rem;grid-row:span 3;align-self:center}
+.season .m{font-size:.74rem;color:var(--muted)}
+.season .t{font-weight:500}
+.season ul{list-style:none;font-size:.85rem;color:var(--soft);margin-top:4px}
+.park-list{list-style:none;border-top:1px solid var(--line)}
+.park{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.park .d{font-size:.8rem;color:var(--muted)}
+.park .tt{display:inline-block;margin-left:8px;font-size:.7rem;padding:1px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-weight:400}
+
+/* おすすめ（PR） */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shop-img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#e5ddd1}
+.shop-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.shop h3{font-size:1rem}
+.shop .price{font-size:.92rem;font-weight:500}
+.shop .svc{font-size:.74rem;color:var(--muted)}
+.go{margin-top:auto;align-self:flex-start;font-size:.85rem;text-decoration:none;border-bottom:1px solid var(--ink)}
+.go:hover{color:var(--accent)}
+.pr-note{margin-top:18px;font-size:.78rem;color:var(--muted)}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:.8rem;color:var(--muted)}
+.site-footer .brand{display:block;color:var(--ink);margin-bottom:6px}
+.site-footer p+p{margin-top:6px}
+
+/* Map modal */
+.modal{position:fixed;inset:0;background:rgba(20,14,10,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal[hidden]{display:none}
+.modal-box{background:var(--bg);width:min(720px,100%);border-radius:14px;overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:500}
+.modal-close{background:none;border:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink);padding:0 4px}
+.modal iframe{display:block;width:100%;height:min(70vh,520px);border:0}
+
+@media (max-width:640px){
+  .nav{gap:14px}
+  .nav a{font-size:.8rem}
+  .block{padding:56px 0}
+  .eat-row .price{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">川越マップ</a>
+    <nav class="nav" aria-label="セクション">
+      <a href="#see">見る</a>
+      <a href="#eat">食べる</a>
+      <a href="#walk">歩く</a>
+      <a href="#season">季節・駐車場</a>
+      <a href="#shop">お土産・体験</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-img" id="hero-img" role="img" aria-label="蔵造りの街並み"></div>
+    <div class="wrap hero-text">
+      <p class="eyebrow">東京・池袋から約30分</p>
+      <h1>小江戸・川越を、<br>まるごと。</h1>
+      <p class="lead" id="hero-lead"></p>
+      <a class="btn" href="#walk">モデルコースを見る</a>
+    </div>
+  </section>
+
+  <section id="see" class="block">
+    <div class="wrap">
+      <header class="block-head">
+        <h2>見る</h2>
+        <p>観光スポットとイベント</p>
+      </header>
+      <div class="chips" id="see-chips" role="group" aria-label="カテゴリで絞り込み"></div>
+      <div class="cards" id="see-cards"></div>
+    </div>
+  </section>
+
+  <section id="eat" class="block alt">
+    <div class="wrap">
+      <header class="block-head">
+        <h2>食べる</h2>
+        <p>食べ歩きとお土産</p>
+      </header>
+      <div class="chips" id="eat-chips" role="group" aria-label="ジャンルで絞り込み"></div>
+      <ul class="eat-list" id="eat-list"></ul>
+    </div>
+  </section>
+
+  <section id="walk" class="block">
+    <div class="wrap">
+      <header class="block-head">
+        <h2>歩く</h2>
+        <p>時間別のモデルコース</p>
+      </header>
+      <div class="course-grid" id="course-grid"></div>
+    </div>
+  </section>
+
+  <section id="season" class="block alt">
+    <div class="wrap two-col">
+      <div>
+        <h3>季節のおすすめ</h3>
+        <div class="season-list" id="season-list"></div>
+      </div>
+      <div>
+        <h3>駐車場</h3>
+        <ul class="park-list" id="park-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="block">
+    <div class="wrap">
+      <header class="block-head">
+        <h2>お土産・体験</h2>
+        <p>宿泊・体験・お取り寄せ（PR）</p>
+      </header>
+      <div class="shop-grid" id="shop-grid"></div>
+      <p class="pr-note">※ 外部サイトに移動します。リンクにはPRを含みます。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="brand">川越マップ</span>
+    <p>小江戸・川越の観光・グルメ・イベント情報をまとめています。</p>
+    <p>掲載情報は時点のものです。営業時間や料金は変わることがあるため、お出かけ前に各店舗・施設の公式情報をご確認ください。</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <span id="modal-title"></span>
+      <button class="modal-close" id="modal-close" type="button" aria-label="閉じる">×</button>
+    </div>
+    <iframe id="modal-frame" title="地図" loading="lazy"></iframe>
+  </div>
+</div>
 
 <script>
 /* =============================================================
@@ -328,908 +572,154 @@ const SITE = {
 };
 </script>
 
-<style>
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-:root {
-  --ink: #1B1F3B;
-  --vermillion: #C4362A;
-  --gold: #B8923E;
-  --charcoal: #2A2520;
-  --ivory: #FAF6F0;
-  --cream: #F3EDE4;
-  --mist: #E8E0D4;
-  --white: #FFFFFF;
-  --shadow: rgba(27,31,59,.12);
-  --serif: 'Shippori Mincho', serif;
-  --sans: 'Zen Kaku Gothic New', sans-serif;
-}
-body { font-family:var(--sans); font-weight:400; color:var(--charcoal); background:var(--ivory); font-size:14px; line-height:1.9; }
-body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:9999; opacity:.03; background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-
-/* ANIMATIONS */
-@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
-@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-@keyframes slideDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
-.reveal { opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.23,1,.32,1), transform .7s cubic-bezier(.23,1,.32,1); }
-.reveal.visible { opacity:1; transform:translateY(0); }
-
-/* HEADER */
-header { background:rgba(27,31,59,.97); backdrop-filter:blur(12px); position:sticky; top:0; z-index:100; border-bottom:1px solid rgba(255,255,255,.08); }
-.header-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:.65rem 2rem; gap:1.5rem; }
-.logo { display:flex; flex-direction:column; gap:1px; flex-shrink:0; cursor:pointer; }
-.logo-main { font-family:var(--serif); font-size:1.35rem; font-weight:700; color:var(--ivory); letter-spacing:.12em; }
-.logo-sub { font-size:.58rem; color:rgba(255,255,255,.4); letter-spacing:.15em; font-weight:300; }
-.header-nav { display:flex; gap:.35rem; flex-wrap:wrap; }
-.cat-btn { padding:.3rem .85rem; border-radius:0; border:1px solid rgba(255,255,255,.15); background:transparent; color:rgba(255,255,255,.6); font-size:.72rem; cursor:pointer; font-family:var(--sans); transition:all .25s; white-space:nowrap; letter-spacing:.05em; }
-.cat-btn:hover { color:var(--ivory); border-color:rgba(255,255,255,.4); }
-.cat-btn.active { background:var(--vermillion); color:var(--ivory); border-color:var(--vermillion); }
-.cat-btn[data-cat="全て"].active { background:var(--gold); border-color:var(--gold); color:var(--ink); }
-.cat-btn[data-cat="コース"].active { background:#6B4C9A; border-color:#6B4C9A; }
-.cat-btn[data-cat="食べ歩き"].active { background:#8B5E3C; border-color:#8B5E3C; }
-.cat-btn[data-cat="予約"].active { background:#2D5F8A; border-color:#2D5F8A; }
-
-/* HERO */
-.hero { position:relative; height:85vh; max-height:680px; overflow:hidden; display:flex; align-items:flex-end; justify-content:flex-start; }
-.hero-bg { position:absolute; inset:0; background-size:cover; background-position:center 40%; transition:transform 12s ease; animation:fadeIn 1.5s ease; }
-.hero:hover .hero-bg { transform:scale(1.05); }
-.hero-overlay { position:absolute; inset:0; background:linear-gradient(160deg, rgba(27,31,59,.2) 0%, rgba(27,31,59,.75) 60%, rgba(27,31,59,.92) 100%); }
-.hero-content { position:relative; padding:4rem 3rem; max-width:700px; animation:fadeUp .8s ease .3s both; }
-.hero-badge { display:inline-block; border:1px solid rgba(184,146,62,.5); color:var(--gold); font-size:.62rem; letter-spacing:.35em; padding:.25rem 1.2rem; margin-bottom:1.5rem; font-family:var(--sans); font-weight:300; }
-.hero h1 { font-family:var(--serif); font-size:clamp(2.4rem,7vw,4.5rem); color:var(--ivory); font-weight:800; letter-spacing:.08em; line-height:1.2; margin-bottom:.8rem; text-shadow:0 4px 40px rgba(0,0,0,.4); }
-.hero p { color:rgba(250,246,240,.65); font-size:.88rem; letter-spacing:.04em; font-weight:300; line-height:1.8; }
-
-/* TAG BAR */
-.tag-bar { background:var(--cream); border-bottom:1px solid var(--mist); padding:.7rem 2rem; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
-.tag-bar-label { font-size:.65rem; color:var(--gold); white-space:nowrap; flex-shrink:0; font-weight:500; letter-spacing:.1em; text-transform:uppercase; }
-.tag-pill { padding:.2rem .7rem; border-radius:0; border:1px solid var(--mist); background:var(--ivory); color:var(--charcoal); font-size:.68rem; cursor:pointer; font-family:var(--sans); transition:all .2s; letter-spacing:.03em; }
-.tag-pill:hover { border-color:var(--gold); color:var(--gold); }
-.tag-pill.active { background:var(--ink); color:var(--ivory); border-color:var(--ink); }
-
-/* LAYOUT */
-.main { max-width:1200px; margin:0 auto; padding:3rem 2rem; display:grid; grid-template-columns:1fr 320px; gap:3rem; }
-
-/* CARDS */
-.articles-header { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:2rem; padding-bottom:.8rem; border-bottom:1px solid var(--mist); }
-.articles-title { font-family:var(--serif); font-size:1.1rem; font-weight:700; color:var(--ink); letter-spacing:.08em; }
-.count-badge { font-size:.65rem; color:var(--gold); background:transparent; border:1px solid var(--gold); padding:.15rem .65rem; letter-spacing:.05em; }
-
-.cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.6rem; }
-
-.card { background:var(--white); border:none; overflow:hidden; transition:box-shadow .4s cubic-bezier(.23,1,.32,1), transform .4s cubic-bezier(.23,1,.32,1); cursor:pointer; box-shadow:0 2px 12px var(--shadow); }
-.card:hover { box-shadow:0 16px 48px rgba(27,31,59,.18); transform:translateY(-6px); }
-
-.card-img-wrap { position:relative; height:200px; overflow:hidden; background:var(--mist); }
-.card-img { width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.23,1,.32,1); display:block; }
-.card:hover .card-img { transform:scale(1.08); }
-.card-img-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(27,31,59,.6) 0%, transparent 60%); }
-.card-img-cat { position:absolute; top:.8rem; left:.8rem; }
-
-.cat-tag { font-size:.58rem; font-weight:500; letter-spacing:.12em; padding:.2rem .7rem; text-transform:uppercase; font-family:var(--sans); }
-.cat-tag.観光 { background:var(--ink); color:var(--ivory); }
-.cat-tag.グルメ { background:var(--vermillion); color:var(--ivory); }
-.cat-tag.イベント { background:var(--gold); color:var(--ink); }
-
-.card-body { padding:1.2rem 1.3rem 1.4rem; }
-.card-meta { display:flex; align-items:center; gap:.5rem; margin-bottom:.5rem; }
-.card-date { font-size:.62rem; color:var(--gold); letter-spacing:.08em; font-weight:500; }
-.card-title { font-family:var(--serif); font-size:1.05rem; font-weight:700; color:var(--ink); line-height:1.5; margin-bottom:.25rem; }
-.card-sub { font-size:.72rem; color:var(--gold); margin-bottom:.5rem; font-weight:500; letter-spacing:.03em; }
-.card-desc { font-size:.76rem; color:#6B6560; line-height:1.8; }
-.card-tags { display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.8rem; }
-.card-tag { font-size:.6rem; color:#6B6560; border:1px solid var(--mist); padding:.12rem .5rem; letter-spacing:.03em; }
-.card-map-btn { display:inline-flex; align-items:center; gap:.3rem; margin-top:.9rem; font-size:.7rem; color:var(--ink); border:1px solid var(--ink); padding:.35rem .8rem; background:none; cursor:pointer; font-family:var(--sans); transition:all .25s; letter-spacing:.05em; }
-.card-map-btn:hover { background:var(--ink); color:var(--ivory); }
-
-/* MODEL COURSE */
-.course-section { display:none; }
-.course-section.active { display:block; }
-.course-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1.5rem; margin-bottom:2rem; }
-.course-card { background:var(--white); border:1px solid var(--mist); overflow:hidden; transition:box-shadow .25s; }
-.course-card:hover { box-shadow:0 6px 24px rgba(26,17,8,.12); }
-.course-card-head { padding:1.2rem; display:flex; align-items:center; gap:1rem; border-bottom:1px solid var(--mist); }
-.course-icon { width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--serif); font-weight:700; font-size:.85rem; flex-shrink:0; }
-.course-card-head h3 { font-family:var(--serif); font-size:1.05rem; font-weight:700; }
-.course-card-head p { font-size:.73rem; color:var(--charcoal); margin-top:.15rem; }
-.course-duration { font-size:.68rem; color:var(--gold); font-weight:500; }
-.course-timeline { padding:1rem 1.2rem 1.2rem; }
-.timeline-item { display:flex; gap:.8rem; position:relative; padding-bottom:1.2rem; }
-.timeline-item:last-child { padding-bottom:0; }
-.timeline-item:not(:last-child)::after { content:''; position:absolute; left:11px; top:24px; bottom:0; width:2px; background:var(--mist); }
-.timeline-dot { width:24px; height:24px; border-radius:50%; border:2px solid var(--vermillion); background:var(--white); flex-shrink:0; display:flex; align-items:center; justify-content:center; z-index:1; }
-.timeline-dot-inner { width:8px; height:8px; border-radius:50%; background:var(--vermillion); }
-.timeline-item:first-child .timeline-dot, .timeline-item:last-child .timeline-dot { border-color:var(--ink); }
-.timeline-item:first-child .timeline-dot-inner, .timeline-item:last-child .timeline-dot-inner { background:var(--ink); }
-.timeline-content { flex:1; min-width:0; }
-.timeline-time { font-size:.7rem; font-weight:700; color:var(--vermillion); }
-.timeline-name { font-size:.85rem; font-weight:700; color:var(--ink); margin:.1rem 0; }
-.timeline-desc { font-size:.73rem; color:var(--charcoal); line-height:1.6; }
-.timeline-stay { font-size:.65rem; color:var(--gold); margin-top:.2rem; }
-.timeline-map-btn { font-size:.65rem; color:var(--vermillion); border:1px solid var(--vermillion); padding:.15rem .5rem; border-radius:2px; background:none; cursor:pointer; margin-top:.3rem; font-family:var(--sans); transition:all .15s; }
-.timeline-map-btn:hover { background:var(--vermillion); color:#fff; }
-
-/* TABEARUKI */
-.tabearuki-section { display:none; }
-.tabearuki-section.active { display:block; }
-.tabearuki-filters { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:1.2rem; }
-.tabearuki-filter { padding:.25rem .7rem; border-radius:20px; border:1px solid var(--mist); background:var(--white); color:var(--charcoal); font-size:.72rem; cursor:pointer; font-family:var(--sans); transition:all .15s; }
-.tabearuki-filter:hover,.tabearuki-filter.active { background:var(--gold); color:#fff; border-color:var(--gold); }
-.tabearuki-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
-.tabearuki-item { background:var(--white); border:1px solid var(--mist); padding:1rem 1.2rem; transition:box-shadow .2s,transform .2s; }
-.tabearuki-item:hover { box-shadow:0 4px 16px rgba(26,17,8,.1); transform:translateY(-2px); }
-.tabearuki-item-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:.4rem; }
-.tabearuki-name { font-family:var(--serif); font-size:.92rem; font-weight:700; }
-.tabearuki-price { font-size:.72rem; color:var(--gold); font-weight:500; white-space:nowrap; }
-.tabearuki-badges { display:flex; gap:.3rem; margin-bottom:.4rem; }
-.tabearuki-badge { font-size:.6rem; padding:.1rem .45rem; border-radius:2px; }
-.tabearuki-badge.genre { background:#F3E8D0; color:#92500A; }
-.tabearuki-badge.area { background:#E8EDF3; color:#1A56B0; }
-.tabearuki-desc { font-size:.75rem; color:var(--charcoal); line-height:1.6; }
-.tabearuki-map-btn { font-size:.65rem; color:var(--vermillion); border:1px solid var(--vermillion); padding:.15rem .5rem; border-radius:2px; background:none; cursor:pointer; margin-top:.5rem; font-family:var(--sans); transition:all .15s; }
-.tabearuki-map-btn:hover { background:var(--vermillion); color:#fff; }
-
-/* SEASON CALENDAR */
-.season-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; }
-.season-card { padding:.7rem; border:1px solid var(--mist); background:var(--white); text-align:center; cursor:default; transition:box-shadow .2s; }
-.season-card:hover { box-shadow:0 2px 8px rgba(0,0,0,.06); }
-.season-icon { font-size:1.4rem; margin-bottom:.2rem; }
-.season-month { font-size:.65rem; color:var(--gold); font-weight:500; }
-.season-title { font-size:.72rem; font-weight:700; color:var(--ink); margin:.1rem 0 .3rem; }
-.season-items { list-style:none; font-size:.62rem; color:var(--charcoal); line-height:1.7; }
-
-/* PARKING */
-.parking-list { list-style:none; display:flex; flex-direction:column; gap:.7rem; }
-.parking-item { font-size:.75rem; color:var(--charcoal); line-height:1.6; padding-bottom:.7rem; border-bottom:1px solid var(--mist); }
-.parking-item:last-child { border-bottom:none; padding-bottom:0; }
-.parking-item strong { color:var(--ink); display:block; font-size:.73rem; }
-.parking-detail { display:flex; gap:.8rem; flex-wrap:wrap; margin-top:.2rem; }
-.parking-badge { font-size:.6rem; padding:.1rem .4rem; border-radius:2px; }
-.parking-badge.municipal { background:#E8F0E8; color:#166534; }
-.parking-badge.private { background:#F3E8D0; color:#92500A; }
-.parking-map-btn { font-size:.6rem; color:var(--vermillion); cursor:pointer; text-decoration:underline; background:none; border:none; font-family:var(--sans); }
-
-/* MAP MODAL */
-.modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:500; align-items:center; justify-content:center; }
-.modal-bg.open { display:flex; }
-.modal { background:var(--white); width:90%; max-width:600px; overflow:hidden; border-radius:2px; }
-.modal-head { display:flex; align-items:center; justify-content:space-between; padding:.8rem 1.2rem; border-bottom:1px solid var(--mist); }
-.modal-title { font-family:var(--serif); font-size:1rem; font-weight:700; }
-.modal-close { background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--charcoal); line-height:1; padding:.2rem .5rem; }
-.modal-close:hover { color:var(--vermillion); }
-.modal iframe { width:100%; height:340px; border:none; display:block; }
-
-.no-results { grid-column:1/-1; text-align:center; padding:4rem 1rem; color:var(--charcoal); font-size:.9rem; }
-
-/* SIDEBAR */
-.sidebar { display:flex; flex-direction:column; gap:1.8rem; }
-.side-box { background:var(--white); border:none; overflow:hidden; box-shadow:0 2px 12px var(--shadow); }
-.side-box-title { background:var(--ink); color:var(--ivory); font-family:var(--serif); font-size:.75rem; font-weight:600; letter-spacing:.15em; padding:.7rem 1.1rem; }
-.side-box-body { padding:1.1rem; }
-
-.featured-card { position:relative; height:170px; overflow:hidden; cursor:pointer; margin-bottom:1rem; }
-.featured-card img { width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.23,1,.32,1); }
-.featured-card:hover img { transform:scale(1.08); }
-.featured-card-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(27,31,59,.8) 0%,transparent 60%); }
-.featured-card-text { position:absolute; bottom:.9rem; left:.9rem; right:.9rem; }
-.featured-card-text .cat-tag { margin-bottom:.35rem; display:inline-block; }
-.featured-card-title { font-family:var(--serif); font-size:.85rem; color:var(--ivory); font-weight:700; line-height:1.45; }
-
-.popular-list { list-style:none; display:flex; flex-direction:column; }
-.popular-item { display:flex; align-items:flex-start; gap:.7rem; padding:.7rem 0; border-bottom:1px solid var(--mist); cursor:pointer; transition:opacity .2s; }
-.popular-item:last-child { border-bottom:none; padding-bottom:0; }
-.popular-item:hover { opacity:.7; }
-.popular-thumb { width:52px; height:42px; object-fit:cover; flex-shrink:0; }
-.popular-num { font-family:var(--serif); font-size:1.2rem; font-weight:700; color:var(--mist); line-height:1; flex-shrink:0; width:18px; text-align:center; margin-top:2px; }
-.popular-num.top3 { color:var(--gold); }
-.popular-title { font-size:.75rem; line-height:1.45; color:var(--ink); }
-.popular-cat { font-size:.62rem; color:#6B6560; margin-top:.1rem; }
-
-.access-list { list-style:none; display:flex; flex-direction:column; gap:.8rem; }
-.access-item { font-size:.76rem; color:#6B6560; line-height:1.7; }
-.access-item strong { color:var(--ink); display:block; font-size:.7rem; letter-spacing:.05em; }
-.side-map iframe { width:100%; height:200px; border:none; display:block; }
-
-/* FOOTER */
-footer { background:var(--ink); color:rgba(250,246,240,.35); text-align:center; padding:4rem 2rem; font-size:.72rem; letter-spacing:.1em; margin-top:3rem; }
-.footer-logo { font-family:var(--serif); font-size:1.4rem; color:var(--ivory); margin-bottom:.3rem; letter-spacing:.15em; }
-.footer-sub { color:rgba(250,246,240,.3); margin-bottom:1.2rem; font-size:.65rem; letter-spacing:.12em; }
-.footer-note { font-size:.6rem; color:rgba(250,246,240,.2); margin-top:1rem; }
-
-/* AFFILIATE / BOOKING */
-.affiliate-section { display:none; }
-.affiliate-section.active { display:block; }
-.affiliate-filters { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:1.2rem; }
-.affiliate-filter { padding:.25rem .7rem; border-radius:20px; border:1px solid var(--mist); background:var(--white); color:var(--charcoal); font-size:.72rem; cursor:pointer; font-family:var(--sans); transition:all .15s; }
-.affiliate-filter:hover,.affiliate-filter.active { background:#1A56B0; color:#fff; border-color:#1A56B0; }
-.affiliate-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1.2rem; }
-.affiliate-card { background:var(--white); border:1px solid var(--mist); overflow:hidden; transition:box-shadow .25s,transform .25s; }
-.affiliate-card:hover { box-shadow:0 6px 24px rgba(26,17,8,.12); transform:translateY(-3px); }
-.affiliate-card-img { width:100%; height:150px; object-fit:cover; display:block; }
-.affiliate-card-body { padding:1rem 1.1rem 1.1rem; }
-.affiliate-card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:.3rem; }
-.affiliate-name { font-family:var(--serif); font-size:.92rem; font-weight:700; color:var(--ink); line-height:1.4; }
-.affiliate-rating { display:flex; align-items:center; gap:.2rem; font-size:.72rem; color:#D97706; font-weight:700; white-space:nowrap; }
-.affiliate-rating::before { content:"★"; }
-.affiliate-desc { font-size:.75rem; color:var(--charcoal); line-height:1.65; margin-bottom:.5rem; }
-.affiliate-meta { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.4rem; margin-bottom:.7rem; }
-.affiliate-price { font-size:.85rem; font-weight:700; color:var(--vermillion); }
-.affiliate-service { font-size:.6rem; padding:.15rem .5rem; border-radius:2px; background:#E8EDF3; color:#1A56B0; font-weight:500; }
-.affiliate-btn { display:block; width:100%; text-align:center; padding:.5rem; font-size:.78rem; font-weight:500; color:#fff; background:#1A56B0; border:none; border-radius:3px; cursor:pointer; font-family:var(--sans); transition:background .15s; text-decoration:none; }
-.affiliate-btn:hover { background:#14408C; }
-.affiliate-btn.experience { background:#166534; }
-.affiliate-btn.experience:hover { background:#0F4D28; }
-.affiliate-btn.product { background:#92500A; }
-.affiliate-btn.product:hover { background:#6E3D08; }
-.affiliate-note { font-size:.6rem; color:var(--charcoal); text-align:center; margin-top:.3rem; }
-
-/* Sidebar booking widget */
-.side-booking-list { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
-.side-booking-item { display:flex; gap:.6rem; padding:.5rem; border:1px solid var(--mist); border-radius:3px; cursor:pointer; transition:background .15s; text-decoration:none; color:inherit; }
-.side-booking-item:hover { background:var(--ivory); }
-.side-booking-img { width:56px; height:42px; object-fit:cover; border-radius:2px; flex-shrink:0; }
-.side-booking-info { flex:1; min-width:0; }
-.side-booking-name { font-size:.72rem; font-weight:700; color:var(--ink); line-height:1.3; }
-.side-booking-price { font-size:.65rem; color:var(--vermillion); font-weight:500; }
-.side-booking-via { font-size:.55rem; color:var(--charcoal); }
-
-/* HAMBURGER MENU */
-.hamburger { display:none; background:none; border:1px solid rgba(255,255,255,.2); padding:.45rem .6rem; cursor:pointer; border-radius:0; flex-shrink:0; transition:border-color .2s; }
-.hamburger:hover { border-color:rgba(255,255,255,.5); }
-.hamburger span { display:block; width:20px; height:2px; background:var(--ivory); margin:4px 0; transition:all .3s; }
-.hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(4px,4px); }
-.hamburger.open span:nth-child(2) { opacity:0; }
-.hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(4px,-4px); }
-
-/* BOTTOM NAV (mobile) */
-.bottom-nav { display:none; position:fixed; bottom:0; left:0; right:0; background:rgba(27,31,59,.97); backdrop-filter:blur(12px); border-top:1px solid rgba(255,255,255,.08); z-index:200; padding:.4rem 0; padding-bottom:calc(.4rem + env(safe-area-inset-bottom)); }
-.bottom-nav-inner { display:flex; justify-content:space-around; align-items:center; max-width:500px; margin:0 auto; }
-.bottom-nav-btn { display:flex; flex-direction:column; align-items:center; gap:.2rem; background:none; border:none; color:rgba(250,246,240,.45); font-size:.62rem; font-family:var(--sans); cursor:pointer; padding:.35rem .2rem; transition:color .2s; min-width:0; flex:1; letter-spacing:.03em; }
-.bottom-nav-btn.active { color:var(--gold); }
-.bottom-nav-icon { font-size:1.2rem; line-height:1; }
-
-/* RESPONSIVE — Tablet */
-@media(max-width:900px){
-  .main { grid-template-columns:1fr; padding:2rem 1.5rem; }
-  .sidebar { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
-  .season-grid { grid-template-columns:repeat(2,1fr); }
-  .hero { height:60vh; max-height:500px; }
-  .hero-content { padding:3rem 2rem; }
-}
-
-/* RESPONSIVE — Mobile */
-@media(max-width:600px){
-  /* Header */
-  .header-inner { flex-direction:row; align-items:center; padding:.5rem .8rem; gap:.6rem; }
-  .hamburger { display:block; }
-  .header-nav {
-    display:none; position:absolute; top:100%; left:0; right:0;
-    background:rgba(27,31,59,.98); backdrop-filter:blur(12px);
-    flex-direction:column; padding:1rem; gap:.35rem; z-index:99;
-    border-bottom:1px solid rgba(255,255,255,.08);
-    animation:slideDown .25s ease;
-  }
-  .header-nav.open { display:flex; }
-  .cat-btn { width:100%; text-align:center; padding:.6rem; font-size:.8rem; min-height:44px; display:flex; align-items:center; justify-content:center; }
-  .logo-main { font-size:1.1rem; letter-spacing:.1em; }
-  .logo-sub { font-size:.5rem; display:none; }
-
-  /* Hero — cinematic mobile */
-  .hero { height:55vh; max-height:420px; align-items:flex-end; }
-  .hero-content { padding:1.8rem 1.2rem; max-width:100%; }
-  .hero-badge { font-size:.55rem; padding:.2rem .8rem; margin-bottom:1rem; letter-spacing:.25em; }
-  .hero h1 { font-size:1.8rem; letter-spacing:.06em; line-height:1.3; margin-bottom:.5rem; }
-  .hero p { font-size:.75rem; line-height:1.7; }
-
-  /* Main content */
-  .main { padding:1.5rem .8rem; gap:1.5rem; }
-  .articles-header { margin-bottom:1.2rem; padding-bottom:.6rem; }
-  .articles-title { font-size:.95rem; }
-  .sidebar { grid-template-columns:1fr; gap:1.2rem; }
-
-  /* Cards */
-  .cards-grid { grid-template-columns:1fr; gap:1.2rem; }
-  .card-img-wrap { height:200px; }
-  .card-body { padding:1rem; }
-  .card-title { font-size:1rem; }
-  .card-sub { font-size:.72rem; }
-  .card-desc { font-size:.76rem; }
-  .card-date { font-size:.65rem; }
-  .card-tag { font-size:.62rem; padding:.15rem .5rem; min-height:28px; display:inline-flex; align-items:center; }
-  .card-map-btn { min-height:44px; font-size:.74rem; padding:.4rem .9rem; }
-
-  /* Course */
-  .course-cards { grid-template-columns:1fr; gap:1.2rem; }
-  .course-card-head { padding:1rem; gap:.8rem; }
-  .course-icon { width:42px; height:42px; font-size:.75rem; }
-  .course-card-head h3 { font-size:.95rem; }
-  .course-timeline { padding:.8rem 1rem 1rem; }
-  .timeline-item { gap:.6rem; padding-bottom:1rem; }
-  .timeline-time { font-size:.72rem; }
-  .timeline-name { font-size:.85rem; }
-  .timeline-desc { font-size:.74rem; }
-  .timeline-map-btn { min-height:36px; font-size:.68rem; padding:.25rem .6rem; }
-
-  /* Tabearuki */
-  .tabearuki-grid { grid-template-columns:1fr; gap:.8rem; }
-  .tabearuki-filters { gap:.35rem; }
-  .tabearuki-filter { font-size:.7rem; padding:.3rem .65rem; min-height:36px; display:inline-flex; align-items:center; }
-  .tabearuki-name { font-size:.88rem; }
-  .tabearuki-desc { font-size:.74rem; }
-  .tabearuki-map-btn { min-height:40px; font-size:.68rem; padding:.3rem .6rem; }
-
-  /* Affiliate */
-  .affiliate-grid { grid-template-columns:1fr; gap:1.2rem; }
-  .affiliate-card-img { height:160px; }
-  .affiliate-card-body { padding:1rem; }
-  .affiliate-name { font-size:.9rem; }
-  .affiliate-desc { font-size:.74rem; }
-  .affiliate-btn { min-height:48px; font-size:.8rem; display:flex; align-items:center; justify-content:center; border-radius:0; }
-  .affiliate-filters { gap:.35rem; }
-  .affiliate-filter { font-size:.7rem; min-height:36px; display:inline-flex; align-items:center; padding:.3rem .65rem; }
-
-  /* Season */
-  .season-grid { grid-template-columns:1fr 1fr; gap:.5rem; }
-  .season-card { padding:.6rem .5rem; }
-  .season-icon { font-size:1.2rem; }
-  .season-month { font-size:.62rem; }
-  .season-title { font-size:.68rem; }
-  .season-items { font-size:.6rem; }
-
-  /* Parking */
-  .parking-item { font-size:.74rem; }
-  .parking-item strong { font-size:.72rem; }
-  .parking-map-btn { font-size:.65rem; min-height:32px; }
-
-  /* Sidebar */
-  .side-box-title { font-size:.72rem; padding:.6rem .9rem; }
-  .side-box-body { padding:.9rem; }
-  .side-booking-name { font-size:.72rem; }
-  .side-booking-item { padding:.5rem; min-height:48px; }
-
-  /* Tag bar */
-  .tag-bar { padding:.5rem .8rem; gap:.35rem; overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; }
-  .tag-bar::-webkit-scrollbar { display:none; }
-  .tag-pill { font-size:.68rem; padding:.25rem .6rem; min-height:32px; display:inline-flex; align-items:center; flex-shrink:0; }
-
-  /* Bottom nav */
-  .bottom-nav { display:block; }
-  body { padding-bottom:65px; }
-
-  /* Modal */
-  .modal { width:96%; max-height:85vh; }
-  .modal-head { padding:.7rem 1rem; }
-  .modal-title { font-size:.9rem; }
-  .modal iframe { height:260px; }
-
-  /* Footer */
-  footer { padding:2.5rem 1.2rem; padding-bottom:calc(2.5rem + 65px); }
-  .footer-logo { font-size:1.1rem; }
-
-  /* Global touch targets */
-  .card-map-btn, .timeline-map-btn, .tabearuki-map-btn, .affiliate-btn, .parking-map-btn {
-    -webkit-tap-highlight-color:transparent;
-  }
-
-  /* Access info */
-  .access-item { font-size:.74rem; }
-  .access-item strong { font-size:.7rem; }
-}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="header-inner">
-    <div class="logo" onclick="showSection('articles');window.scrollTo({top:0,behavior:'smooth'})">
-      <div class="logo-main" id="logo-main"></div>
-      <div class="logo-sub" id="logo-sub"></div>
-    </div>
-    <nav class="header-nav" id="cat-nav"></nav>
-    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hero-bg" id="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-badge">KAWAGOE — THE LITTLE EDO</div>
-    <h1 id="hero-h1"></h1>
-    <p id="hero-p"></p>
-  </div>
-</section>
-
-<div class="tag-bar" id="tag-bar">
-  <span class="tag-bar-label">タグ：</span>
-  <div id="tag-bar-pills" style="display:flex;flex-wrap:wrap;gap:.4rem;"></div>
-</div>
-
-<div class="main">
-  <div>
-    <!-- ARTICLES SECTION -->
-    <div id="articles-section">
-      <div class="articles-header">
-        <div class="articles-title" id="section-title">すべての記事</div>
-        <div class="count-badge" id="count-badge"></div>
-      </div>
-      <div class="cards-grid" id="cards-grid"></div>
-    </div>
-
-    <!-- MODEL COURSE SECTION -->
-    <div class="course-section" id="course-section">
-      <div class="articles-header">
-        <div class="articles-title">モデルコース</div>
-        <div class="count-badge" id="course-count"></div>
-      </div>
-      <div class="course-cards" id="course-cards"></div>
-    </div>
-
-    <!-- TABEARUKI SECTION -->
-    <div class="tabearuki-section" id="tabearuki-section">
-      <div class="articles-header">
-        <div class="articles-title">食べ歩きマップ</div>
-        <div class="count-badge" id="tabearuki-count"></div>
-      </div>
-      <div class="tabearuki-filters" id="tabearuki-filters"></div>
-      <div class="tabearuki-grid" id="tabearuki-grid"></div>
-    </div>
-
-    <!-- AFFILIATE / BOOKING SECTION -->
-    <div class="affiliate-section" id="affiliate-section">
-      <div class="articles-header">
-        <div class="articles-title">宿泊・体験・お取り寄せ</div>
-        <div class="count-badge" id="affiliate-count"></div>
-      </div>
-      <div class="affiliate-filters" id="affiliate-filters"></div>
-      <div class="affiliate-grid" id="affiliate-grid"></div>
-    </div>
-  </div>
-
-  <aside class="sidebar">
-    <!-- Featured -->
-    <div class="side-box">
-      <div class="side-box-title">注目スポット</div>
-      <div id="featured-wrap"></div>
-    </div>
-    <!-- Popular -->
-    <div class="side-box">
-      <div class="side-box-title">人気記事 TOP5</div>
-      <div class="side-box-body"><ul class="popular-list" id="popular-list"></ul></div>
-    </div>
-    <!-- Booking widget -->
-    <div class="side-box">
-      <div class="side-box-title" style="background:#1A56B0;">宿泊予約</div>
-      <div class="side-box-body">
-        <ul class="side-booking-list" id="side-booking-list"></ul>
-      </div>
-    </div>
-    <!-- Season Calendar -->
-    <div class="side-box">
-      <div class="side-box-title">季節のみどころ</div>
-      <div class="side-box-body">
-        <div class="season-grid" id="season-grid"></div>
-      </div>
-    </div>
-    <!-- Parking -->
-    <div class="side-box">
-      <div class="side-box-title">駐車場情報</div>
-      <div class="side-box-body">
-        <ul class="parking-list" id="parking-list"></ul>
-      </div>
-    </div>
-    <!-- Access -->
-    <div class="side-box">
-      <div class="side-box-title">川越へのアクセス</div>
-      <div class="side-box-body">
-        <ul class="access-list">
-          <li class="access-item"><strong>東武東上線</strong>池袋駅から急行で約30分 → 川越駅</li>
-          <li class="access-item"><strong>西武新宿線</strong>西武新宿駅から約49分 → 本川越駅</li>
-          <li class="access-item"><strong>JR川越線</strong>大宮駅から約23分 → 川越駅</li>
-          <li class="access-item"><strong>お車</strong>関越道 川越ICより約15分</li>
-        </ul>
-      </div>
-    </div>
-    <!-- Map -->
-    <div class="side-box">
-      <div class="side-box-title">川越エリア地図</div>
-      <div class="side-map">
-        <iframe src="https://maps.google.com/maps?q=川越市+蔵造り+一番街&output=embed&hl=ja&z=15" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-  </aside>
-</div>
-
-<!-- MAP MODAL -->
-<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
-  <div class="modal">
-    <div class="modal-head">
-      <div class="modal-title" id="modal-title"></div>
-      <button class="modal-close" onclick="closeModal()">×</button>
-    </div>
-    <iframe id="modal-iframe" src="" allowfullscreen loading="lazy"></iframe>
-  </div>
-</div>
-
-<!-- BOTTOM NAV (mobile) -->
-<nav class="bottom-nav" id="bottom-nav">
-  <div class="bottom-nav-inner">
-    <button class="bottom-nav-btn active" data-section="articles" onclick="mobileNav('全て','articles')">
-      <span class="bottom-nav-icon">&#9776;</span>すべて
-    </button>
-    <button class="bottom-nav-btn" data-section="course" onclick="mobileNav('コース','course')">
-      <span class="bottom-nav-icon">&#128694;</span>コース
-    </button>
-    <button class="bottom-nav-btn" data-section="tabearuki" onclick="mobileNav('食べ歩き','tabearuki')">
-      <span class="bottom-nav-icon">&#127836;</span>食べ歩き
-    </button>
-    <button class="bottom-nav-btn" data-section="affiliate" onclick="mobileNav('予約','affiliate')">
-      <span class="bottom-nav-icon">&#127968;</span>予約
-    </button>
-  </div>
-</nav>
-
-<footer>
-  <div class="footer-logo" id="footer-logo"></div>
-  <div class="footer-sub" id="footer-sub"></div>
-  <p>&copy; 2025 川越マップ</p>
-  <p class="footer-note">写真提供: Wikimedia Commons（クリエイティブ・コモンズ・ライセンス）</p>
-</footer>
-
 <script>
-const state = { cat:"全て", tag:null, section:"articles", tabearukiGenre:"すべて", affiliateType:"すべて" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// Static text
-document.getElementById('logo-main').textContent = SITE.name;
-document.getElementById('logo-sub').textContent = SITE.tagline;
-document.getElementById('hero-h1').textContent = SITE.name;
-document.getElementById('hero-p').textContent = SITE.desc;
-document.getElementById('footer-logo').textContent = SITE.name;
-document.getElementById('footer-sub').textContent = SITE.tagline;
-document.getElementById('hero-bg').style.backgroundImage = 'url(' + SITE.hero_img + ')';
+/* ---------- ヒーロー ---------- */
+$('hero-img').style.backgroundImage = `url("${SITE.hero_img}")`;
+$('hero-lead').textContent = SITE.desc;
 
-// Category nav
-const cats = ["全て","観光","グルメ","イベント","コース","食べ歩き","予約"];
-const catNav = document.getElementById('cat-nav');
-cats.forEach(c => {
-  const btn = document.createElement('button');
-  btn.className = 'cat-btn' + (c==="全て"?' active':'');
-  btn.textContent = c; btn.dataset.cat = c;
-  btn.addEventListener('click', () => {
-    state.tag = null;
-    document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat===c));
-    document.querySelectorAll('.tag-pill').forEach(p => p.classList.remove('active'));
-    if (c === "コース") { showSection('course'); }
-    else if (c === "食べ歩き") { showSection('tabearuki'); }
-    else if (c === "予約") { showSection('affiliate'); }
-    else { state.cat = c; showSection('articles'); render(); }
-  });
-  catNav.appendChild(btn);
-});
-
-function showSection(s) {
-  state.section = s;
-  document.getElementById('articles-section').style.display = s==='articles' ? 'block' : 'none';
-  document.getElementById('course-section').className = 'course-section' + (s==='course' ? ' active' : '');
-  document.getElementById('tabearuki-section').className = 'tabearuki-section' + (s==='tabearuki' ? ' active' : '');
-  document.getElementById('affiliate-section').className = 'affiliate-section' + (s==='affiliate' ? ' active' : '');
-  document.getElementById('tag-bar').style.display = s==='articles' ? 'flex' : 'none';
-}
-
-// Tags
-const allTags = [...new Set(ARTICLES.flatMap(a => a.tags))];
-const tagBar = document.getElementById('tag-bar-pills');
-allTags.forEach(t => {
-  const pill = document.createElement('button');
-  pill.className = 'tag-pill'; pill.textContent = t; pill.dataset.tag = t;
-  pill.addEventListener('click', () => {
-    if (state.tag===t) { state.tag=null; pill.classList.remove('active'); }
-    else {
-      state.tag = t;
-      document.querySelectorAll('.tag-pill').forEach(p => p.classList.toggle('active', p.dataset.tag===t));
-      state.cat = "全て";
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat==="全て"));
-    }
-    showSection('articles'); render();
-  });
-  tagBar.appendChild(pill);
-});
-
-// Render article cards
-function filtered() {
-  return ARTICLES.filter(a => {
-    const catOk = state.cat==="全て" || a.category===state.cat;
-    const tagOk = !state.tag || a.tags.includes(state.tag);
-    return catOk && tagOk;
+/* ---------- チップ（絞り込み） ---------- */
+function setChips(el, labels, active, onPick) {
+  el.innerHTML = '';
+  labels.forEach(label => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = label;
+    b.setAttribute('aria-pressed', String(label === active));
+    b.addEventListener('click', () => onPick(label));
+    el.appendChild(b);
   });
 }
 
-function render() {
-  const list = filtered();
-  const grid = document.getElementById('cards-grid');
-  document.getElementById('section-title').textContent = state.tag ? '#'+state.tag : state.cat==="全て" ? "すべての記事" : state.cat;
-  document.getElementById('count-badge').textContent = list.length + '件';
-
-  if (!list.length) {
-    grid.innerHTML = '<div class="no-results">該当する記事が見つかりませんでした</div>';
-    return;
-  }
-  grid.innerHTML = list.map(a => `
-    <div class="card">
-      <div class="card-img-wrap">
-        <img class="card-img" src="${a.img}" alt="${a.title}" loading="lazy">
-        <div class="card-img-overlay"></div>
-        <div class="card-img-cat"><span class="cat-tag ${a.category}">${a.category}</span></div>
-      </div>
+/* ---------- 見る ---------- */
+let seeFilter = '全て';
+function renderSee() {
+  setChips($('see-chips'), ['全て', '観光', 'グルメ', 'イベント'], seeFilter, v => { seeFilter = v; renderSee(); });
+  const list = ARTICLES.filter(a => seeFilter === '全て' || a.category === seeFilter);
+  $('see-cards').innerHTML = list.length ? list.map(a => `
+    <article class="card">
+      <img class="card-img" src="${esc(a.img)}" alt="" loading="lazy">
       <div class="card-body">
-        <div class="card-meta"><span class="card-date">${a.date}</span></div>
-        <div class="card-title">${a.title}</div>
-        <div class="card-sub">${a.sub}</div>
-        <p class="card-desc">${a.desc}</p>
-        <div class="card-tags">${a.tags.map(t=>'<span class="card-tag">#'+t+'</span>').join('')}</div>
-        <button class="card-map-btn" onclick="openModal('${a.title}','${a.map}')">地図を見る</button>
+        <span class="tag">${esc(a.category)}</span>
+        <h3>${esc(a.title)}</h3>
+        <div class="sub">${esc(a.sub)}</div>
+        <p>${esc(a.desc)}</p>
+        <div class="meta">${esc(a.date)}</div>
+        <button class="link-btn" type="button" data-map="${esc(a.map)}" data-title="${esc(a.title)}">地図を見る</button>
       </div>
-    </div>`).join('');
+    </article>`).join('') : '<p class="empty">該当する記事がありません</p>';
 }
 
-// Render model courses
-function renderCourses() {
-  const container = document.getElementById('course-cards');
-  document.getElementById('course-count').textContent = MODEL_COURSES.length + 'コース';
-  container.innerHTML = MODEL_COURSES.map(c => `
-    <div class="course-card">
-      <div class="course-card-head">
-        <div class="course-icon" style="background:${c.color}">${c.icon}</div>
-        <div>
-          <h3>${c.title}</h3>
-          <p>${c.sub}</p>
-          <div class="course-duration">${c.duration}</div>
-        </div>
+/* ---------- 食べる ---------- */
+let eatFilter = 'すべて';
+function renderEat() {
+  const genres = ['すべて', ...new Set(TABEARUKI.map(t => t.genre))];
+  setChips($('eat-chips'), genres, eatFilter, v => { eatFilter = v; renderEat(); });
+  const list = TABEARUKI.filter(t => eatFilter === 'すべて' || t.genre === eatFilter);
+  $('eat-list').innerHTML = list.map(t => `
+    <li class="eat-row">
+      <div>
+        <h3>${esc(t.name)}</h3>
+        <div class="info">${esc(t.genre)} ・ ${esc(t.area)}</div>
       </div>
-      <div class="course-timeline">
-        ${c.spots.map(s => `
-          <div class="timeline-item">
-            <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
-            <div class="timeline-content">
-              <div class="timeline-time">${s.time}</div>
-              <div class="timeline-name">${s.name}</div>
-              <div class="timeline-desc">${s.desc}</div>
-              ${s.stay !== '—' ? `<div class="timeline-stay">滞在: ${s.stay}</div>` : ''}
-              <button class="timeline-map-btn" onclick="openModal('${s.name}','${s.map}')">地図</button>
-            </div>
-          </div>`).join('')}
-      </div>
-    </div>`).join('');
-}
-
-// Render tabearuki
-function renderTabearuki() {
-  const genres = ["すべて", ...new Set(TABEARUKI.map(t => t.genre))];
-  const filtersEl = document.getElementById('tabearuki-filters');
-  filtersEl.innerHTML = genres.map(g =>
-    `<button class="tabearuki-filter${g===state.tabearukiGenre?' active':''}" onclick="filterTabearuki('${g}')">${g}</button>`
-  ).join('');
-
-  const list = state.tabearukiGenre === "すべて" ? TABEARUKI : TABEARUKI.filter(t => t.genre === state.tabearukiGenre);
-  document.getElementById('tabearuki-count').textContent = list.length + '品';
-  const grid = document.getElementById('tabearuki-grid');
-  grid.innerHTML = list.map(t => `
-    <div class="tabearuki-item">
-      <div class="tabearuki-item-head">
-        <div class="tabearuki-name">${t.name}</div>
-        <div class="tabearuki-price">${t.price}</div>
-      </div>
-      <div class="tabearuki-badges">
-        <span class="tabearuki-badge genre">${t.genre}</span>
-        <span class="tabearuki-badge area">${t.area}</span>
-      </div>
-      <div class="tabearuki-desc">${t.desc}</div>
-      <button class="tabearuki-map-btn" onclick="openModal('${t.name}','${t.map}')">地図を見る</button>
-    </div>`).join('');
-}
-function filterTabearuki(genre) {
-  state.tabearukiGenre = genre;
-  renderTabearuki();
-}
-
-// Season calendar
-function renderSeasons() {
-  const grid = document.getElementById('season-grid');
-  grid.innerHTML = SEASONS.map(s => `
-    <div class="season-card">
-      <div class="season-icon">${s.icon}</div>
-      <div class="season-month">${s.month}</div>
-      <div class="season-title">${s.title}</div>
-      <ul class="season-items">${s.items.map(i => `<li>${i}</li>`).join('')}</ul>
-    </div>`).join('');
-}
-
-// Parking
-function renderParking() {
-  const list = document.getElementById('parking-list');
-  list.innerHTML = PARKING.map(p => `
-    <li class="parking-item">
-      <strong>${p.name}
-        <span class="parking-badge ${p.type==='市営'?'municipal':'private'}">${p.type}</span>
-      </strong>
-      <div class="parking-detail">
-        <span>${p.capacity}</span>
-        <span>${p.fee}</span>
-      </div>
-      <button class="parking-map-btn" onclick="openModal('${p.name}','${p.map}')">地図を見る</button>
+      <div class="price">${esc(t.price)}</div>
+      <p>${esc(t.desc)}</p>
+      <button class="link-btn" type="button" data-map="${esc(t.map)}" data-title="${esc(t.name)}">地図を見る</button>
     </li>`).join('');
 }
 
-// Render affiliate
-function renderAffiliate() {
-  const typeLabels = { "すべて":"すべて", "hotel":"宿泊", "experience":"体験", "product":"お取り寄せ" };
-  const types = ["すべて", "hotel", "experience", "product"];
-  const filtersEl = document.getElementById('affiliate-filters');
-  filtersEl.innerHTML = types.map(t =>
-    `<button class="affiliate-filter${t===state.affiliateType?' active':''}" onclick="filterAffiliate('${t}')">${typeLabels[t]}</button>`
-  ).join('');
-
-  const list = state.affiliateType === "すべて" ? AFFILIATES : AFFILIATES.filter(a => a.type === state.affiliateType);
-  document.getElementById('affiliate-count').textContent = list.length + '件';
-  const grid = document.getElementById('affiliate-grid');
-  grid.innerHTML = list.map(a => {
-    const btnClass = a.type === 'experience' ? 'affiliate-btn experience' : a.type === 'product' ? 'affiliate-btn product' : 'affiliate-btn';
-    const btnText = a.type === 'hotel' ? 'プランを見る' : a.type === 'experience' ? '体験を予約する' : '商品を見る';
-    return `
-    <div class="affiliate-card">
-      <img class="affiliate-card-img" src="${a.img}" alt="${a.name}" loading="lazy">
-      <div class="affiliate-card-body">
-        <div class="affiliate-card-top">
-          <div class="affiliate-name">${a.name}</div>
-          <div class="affiliate-rating">${a.rating}</div>
+/* ---------- 歩く（モデルコース） ---------- */
+function renderCourses() {
+  $('course-grid').innerHTML = MODEL_COURSES.map(c => `
+    <article class="course">
+      <div class="course-head">
+        <div class="course-badge" style="background:${esc(c.color)}">${esc(c.icon)}</div>
+        <div>
+          <h3>${esc(c.title)}</h3>
+          <div class="sub">${esc(c.sub)} ・ ${esc(c.duration)}</div>
         </div>
-        <div class="affiliate-desc">${a.desc}</div>
-        <div class="affiliate-meta">
-          <div class="affiliate-price">${a.price}</div>
-          <span class="affiliate-service">${a.service}</span>
-        </div>
-        <a class="${btnClass}" href="${a.link}" target="_blank" rel="noopener noreferrer">${btnText}</a>
-        <div class="affiliate-note">※ 外部サイトに遷移します（PR）</div>
       </div>
-    </div>`;
-  }).join('');
-}
-function filterAffiliate(type) {
-  state.affiliateType = type;
-  renderAffiliate();
+      <ol class="steps">
+        ${c.spots.map(s => `
+        <li>
+          <div class="t">${esc(s.time)}</div>
+          <div class="n">${esc(s.name)}</div>
+          <div class="d">${esc(s.desc)}</div>
+          ${s.stay !== '—' ? `<div class="stay">滞在：${esc(s.stay)}</div>` : ''}
+          <button class="map-mini" type="button" data-map="${esc(s.map)}" data-title="${esc(s.name)}">地図</button>
+        </li>`).join('')}
+      </ol>
+    </article>`).join('');
 }
 
-// Sidebar booking widget
-function renderSideBooking() {
-  const hotels = AFFILIATES.filter(a => a.type === 'hotel').slice(0, 3);
-  const list = document.getElementById('side-booking-list');
-  list.innerHTML = hotels.map(h => `
-    <a class="side-booking-item" href="${h.link}" target="_blank" rel="noopener noreferrer">
-      <img class="side-booking-img" src="${h.img}" alt="${h.name}" loading="lazy">
-      <div class="side-booking-info">
-        <div class="side-booking-name">${h.name}</div>
-        <div class="side-booking-price">${h.price}</div>
-        <div class="side-booking-via">${h.service} PR</div>
+/* ---------- 季節・駐車場 ---------- */
+function renderSeasons() {
+  $('season-list').innerHTML = SEASONS.map(s => `
+    <div class="season">
+      <div class="emoji">${s.icon}</div>
+      <div class="m">${esc(s.month)}</div>
+      <div class="t">${esc(s.title)}</div>
+      <ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+function renderParking() {
+  $('park-list').innerHTML = PARKING.map(p => `
+    <li class="park">
+      <div>
+        <strong>${esc(p.name)}</strong><span class="tt">${esc(p.type)}</span>
+        <div class="d">${esc(p.capacity)} ・ ${esc(p.fee)}</div>
       </div>
-    </a>`).join('');
+      <button class="link-btn" type="button" data-map="${esc(p.map)}" data-title="${esc(p.name)}">地図</button>
+    </li>`).join('');
 }
 
-// Sidebar featured
-const featuredWrap = document.getElementById('featured-wrap');
-[ARTICLES[0], ARTICLES[10]].forEach(a => {
-  featuredWrap.innerHTML += `
-    <div class="featured-card" onclick="filterCat('${a.category}')">
-      <img src="${a.img}" alt="${a.title}" loading="lazy">
-      <div class="featured-card-overlay"></div>
-      <div class="featured-card-text">
-        <span class="cat-tag ${a.category}">${a.category}</span>
-        <div class="featured-card-title">${a.title}</div>
+/* ---------- お土産・体験（PR） ---------- */
+const TYPE_LABEL = { hotel: '宿泊', experience: '体験', product: 'お取り寄せ' };
+function renderShop() {
+  $('shop-grid').innerHTML = AFFILIATES.map(a => `
+    <article class="shop">
+      <img class="shop-img" src="${esc(a.img)}" alt="" loading="lazy">
+      <div class="shop-body">
+        <span class="tag">${esc(TYPE_LABEL[a.type] || '')}</span>
+        <h3>${esc(a.name)}</h3>
+        <div class="sub">${esc(a.desc)}</div>
+        <div class="price">${esc(a.price)}</div>
+        <div class="svc">${esc(a.service)} ・ PR</div>
+        <a class="go" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer sponsored">詳しく見る</a>
       </div>
-    </div>`;
+    </article>`).join('');
+}
+
+/* ---------- 地図モーダル ---------- */
+const modal = $('modal');
+function openModal(title, url) {
+  $('modal-title').textContent = title;
+  $('modal-frame').src = url;
+  modal.hidden = false;
+  $('modal-close').focus();
+}
+function closeModal() {
+  modal.hidden = true;
+  $('modal-frame').src = 'about:blank';
+}
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+$('modal-close').addEventListener('click', closeModal);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-map]');
+  if (btn) openModal(btn.dataset.title, btn.dataset.map);
 });
 
-// Popular list
-const popularIds = [11,1,7,2,4];
-const popList = document.getElementById('popular-list');
-popularIds.forEach((id,i) => {
-  const a = ARTICLES.find(x => x.id===id);
-  if (!a) return;
-  const li = document.createElement('li');
-  li.className = 'popular-item';
-  li.innerHTML = `
-    <div class="popular-num ${i<3?'top3':''}">${i+1}</div>
-    <img class="popular-thumb" src="${a.img}" alt="${a.title}" loading="lazy">
-    <div>
-      <div class="popular-title">${a.title}</div>
-      <div class="popular-cat">${a.category} / ${a.tags[0]}</div>
-    </div>`;
-  li.addEventListener('click', () => { filterCat(a.category); });
-  popList.appendChild(li);
-});
-
-function filterCat(cat) {
-  state.cat = cat; state.tag = null;
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat===cat));
-  document.querySelectorAll('.tag-pill').forEach(p => p.classList.remove('active'));
-  showSection('articles'); render();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-// Modal
-function openModal(title, mapUrl) {
-  document.getElementById('modal-title').textContent = title;
-  document.getElementById('modal-iframe').src = mapUrl;
-  document.getElementById('modal-bg').classList.add('open');
-}
-function closeModal(e) {
-  if (!e || e.target===document.getElementById('modal-bg')) {
-    document.getElementById('modal-bg').classList.remove('open');
-    document.getElementById('modal-iframe').src = '';
-  }
-}
-
-// Hamburger menu
-function toggleMenu() {
-  document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('cat-nav').classList.toggle('open');
-}
-function closeMenu() {
-  document.getElementById('hamburger').classList.remove('open');
-  document.getElementById('cat-nav').classList.remove('open');
-}
-
-// Mobile bottom nav
-function mobileNav(cat, section) {
-  closeMenu();
-  document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.section===section));
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat===cat));
-  if (section === 'articles') { state.cat = '全て'; showSection('articles'); render(); }
-  else { showSection(section); }
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-// Close menu when a category is clicked
-const origCatBtns = document.querySelectorAll('.cat-btn');
-origCatBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    closeMenu();
-    const sec = btn.dataset.cat === 'コース' ? 'course' : btn.dataset.cat === '食べ歩き' ? 'tabearuki' : 'articles';
-    document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.section===sec));
-  });
-});
-
-// Scroll reveal animation
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      entry.target.style.transitionDelay = (i * 0.08) + 's';
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-function observeReveals() {
-  document.querySelectorAll('.card, .course-card, .tabearuki-item, .affiliate-card').forEach(el => {
-    el.classList.add('reveal');
-    revealObserver.observe(el);
-  });
-}
-
-// Override render to add reveals
-const origRender = render;
-// We'll call observeReveals after each render
-
-// Initialize
-render();
+/* ---------- 初期表示 ---------- */
+renderSee();
+renderEat();
 renderCourses();
-renderTabearuki();
-renderAffiliate();
-renderSideBooking();
 renderSeasons();
 renderParking();
-setTimeout(observeReveals, 100);
+renderShop();
 </script>
 </body>
 </html>
